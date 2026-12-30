@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router";
 interface FooterProps {
   // True if gives image attribution, false if not.
   showImageAttribution: boolean;
+  showViewCount?: boolean;
 }
 
 // get viewcount from localstorage, or fetch from backend api once per day
@@ -41,7 +42,7 @@ async function getViewCount() {
   }
 }
 
-export default function Footer({ showImageAttribution = false }: FooterProps) {
+export default function Footer({ showImageAttribution = false, showViewCount = true }: FooterProps) {
   const location = useLocation();
   const normalizedPath =
     location.pathname === "/index.html" ? "/" : location.pathname;
@@ -50,18 +51,20 @@ export default function Footer({ showImageAttribution = false }: FooterProps) {
     { to: "/chartbuilder", label: "Chart Builder" },
     // { to: '/bank', label: 'Bank' },
     { to: "/faq", label: "FAQ" },
+    { to: "/methodology", label: "Methodology" },
     { to: "/changelog", label: "View Changelog" },
     { to: "/privacy", label: "Privacy Policy" },
   ].filter((link) => link.to !== normalizedPath);
 
   const [viewCount, setViewCount] = React.useState(null);
   React.useEffect(() => {
+    if (!showViewCount) return;
     const loadViewCount = async () => {
       const viewCount_ = await getViewCount();
       setViewCount(viewCount_);
     };
     loadViewCount();
-  }, []);
+  }, [showViewCount]);
   return (
     <>
       <footer>
@@ -88,7 +91,7 @@ export default function Footer({ showImageAttribution = false }: FooterProps) {
           >
             Donate
           </a>{" "}
-          | <span id="page-count">{viewCount}</span> chart visits
+          {showViewCount && <>| <span id="page-count">{viewCount}</span> chart visits</>}
         </p>
         {showImageAttribution && (
           <p>
