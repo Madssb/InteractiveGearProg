@@ -9,11 +9,13 @@ import SkipPctPage from './pages/SkipPctPage';
 import '@/styles/chart.css';
 import '@/styles/theme.css';
 import { applyThemePreference, getSavedThemePreference } from '@/utils/themePreference';
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router';
 
 applyThemePreference(getSavedThemePreference());
+
+const MethodologyPage = lazy(() => import('@/pages/MethodologyPage'));
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -24,6 +26,11 @@ createRoot(document.getElementById('root')).render(
         <Route path="/changelog" element={<ChangelogPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/faq" element={<FaqPage />} />
+        <Route path="/methodology" element={
+          <Suspense fallback={<p role="status">Loading methodology…</p>}>
+            <MethodologyPage />
+          </Suspense>
+        } />
         <Route path="/chartbuilder" element={<ChartBuilderPage />} />
         <Route path="/customize" element={<ChartBuilderPage />} />
         <Route path="/annotation-count" element={<AnnotationCountPage />} />
