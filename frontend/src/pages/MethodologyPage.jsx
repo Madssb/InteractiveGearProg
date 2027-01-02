@@ -53,8 +53,8 @@ export default function MethodologyPage() {
             <p>
               The equipment and prayers below make up make up the set of gear that is both BIS and sufficiently relevant.
               Relevancy is ultimately an arbitrary judgement, but here it means a combination of broad and impactful bis.
-              An example of bis equipment excluded is the inquisitor armor by merit of being a long grind and a niche and marginal bis.
-              Torva also dominates oathplate in stab and crush, but not sufficiently so to make up for oathplate (usually) beating Oathplate, thus its excluded too.
+              An example of bis equipment excluded is the inquisitor and torva melee armour sets, by merit of both being long grinds
+              that dont beat oathplate by sufficiently much in their applications relative to the length of their grinds.
             </p>
             <BisItems />
           </section>
