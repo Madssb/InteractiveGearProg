@@ -1,105 +1,104 @@
+import BisItems from '@/components/BisItems';
 import Footer from '@/components/static/Footer';
 import '@/styles/methodology.css';
-import katex from 'katex';
-import 'katex/dist/katex.min.css';
-
-function MathExpression({ children, display = false }) {
-  const Tag = display ? 'div' : 'span';
-  return (
-    <Tag
-      className={display ? 'methodology-equation' : undefined}
-      dangerouslySetInnerHTML={{
-        __html: katex.renderToString(children, {
-          displayMode: display,
-          output: 'htmlAndMathml',
-          throwOnError: true,
-          trust: false,
-        }),
-      }}
-    />
-  );
-}
 
 export default function MethodologyPage() {
   return (
     <>
       <main className="methodology">
         <article aria-labelledby="methodology-title">
-            <h1 id="methodology-title">Gear progression methodology</h1>
-            <p>
-              The Ironman Gear Progression Chart aims to minimize the expected time
-              required to obtain a selection of important endgame upgrades.
-            </p>
-            <p>
-              This page defines what constitutes an improvement to progression
-              efficiency and makes the underlying assumptions explicit. The
-              formulation is intended to guide the development of the chart,
-              rather than exhaustively account for every design decision.
-            </p>
+          <h1 id="methodology-title">Gear progression methodology</h1>
+          <p>
+            The chart aims to find the fastest route from BRUHSailer to all of the
+            best-in-slot (BIS) items selected for this chart. It assumes perfectly
+            average luck throughout.
+          </p>
+          <p>
+            A milestone is an item or unlock on that route. Here is how we choose
+            which milestones belong and the order in which to get them.
+          </p>
 
           <section aria-labelledby="milestone-selection">
-            <h2 id="milestone-selection">Milestone selection</h2>
-            <p>Milestones are divided into three categories:</p>
+            <h2 id="milestone-selection">Every milestone belongs to one of three categories</h2>
             <ul>
               <li>
-                <strong>Fixed milestones (<MathExpression>H</MathExpression>):</strong>{' '}
-                Selected milestones from BRUHSailer, forming the fixed starting
-                sequence of the chart.
+                <strong>BRUHSailer: the starting route.</strong> These milestones
+                are included because they appear in the BRUHSailer guide. They
+                form the beginning of the chart, in a fixed order. Examples
+                include the amulet of strength, Iban’s Blast, and Bow of Faerdhinen.
               </li>
               <li>
-                <strong>Mandatory milestones (<MathExpression>B</MathExpression>):</strong>{' '}
-                Selected best-in-slot equipment and other important endgame upgrades.
+                <strong>BIS: the goals.</strong> These are best-in-slot items we
+                consider important enough to include. That selection is a
+                subjective choice: the chart does not aim to collect every
+                best-in-slot item in the game. Every selected BIS milestone must
+                be reached.
               </li>
               <li>
-                <strong>Candidate milestones (<MathExpression>C</MathExpression>):</strong>{' '}
-                Optional upgrades whose inclusion depends on their contribution to
-                progression efficiency.
+                <strong>Bridge: the time-saving steps between them.</strong> These
+                milestones help you get from BRUHSailer to the selected BIS items.
+                They belong only if including them makes the route to all of
+                those BIS items as fast as possible, counting the time spent
+                getting the bridge upgrades themselves.
               </li>
             </ul>
-            <p>The complete set of milestones is</p>
-            <MathExpression display>{String.raw`x(S) = H \cup B \cup S, \qquad S \subseteq C.`}</MathExpression>
+            <p>
+              BRUHSailer sets the start, BIS sets the destination, and bridge
+              upgrades earn their place by shortening the journey.
+            </p>
           </section>
 
-          <section aria-labelledby="acquisition-time">
-            <h2 id="acquisition-time">Expected acquisition time</h2>
+          <section aria-labelledby="bis-items-title">
+            <h2 id="bis-items-title">BIS goals</h2>
             <p>
-              The expected time to obtain a milestone is the expected number of
-              content completions required, divided by the expected completions per hour:
+              The equipment and prayers below make up make up the set of gear that is both BIS and sufficiently relevant.
+              Relevancy is ultimately an arbitrary judgement, but here it means a combination of broad and impactful bis.
+              An example of bis equipment excluded is the inquisitor armor by merit of being a long grind and a niche and marginal bis.
+              Torva also dominates oathplate in stab and crush, but not sufficiently so to make up for oathplate (usually) beating Oathplate, thus its excluded too.
             </p>
-            <MathExpression display>{String.raw`t_i = \frac{\alpha_i}{\tau_i}.`}</MathExpression>
+            <BisItems />
+          </section>
+
+          <section aria-labelledby="optional-upgrades">
+            <h2 id="optional-upgrades">When is a bridge upgrade worth getting?</h2>
             <p>
-              Completion rates are estimated using the best available setup from
-              previously acquired milestones. Consequently, the order in which
-              milestones are obtained affects the total progression time.
+              Being better than your current gear is not enough. A bridge upgrade
+              has to save more time on the remaining route than it takes to get.
+            </p>
+            <p>
+              For example, imagine an upgrade takes 20 hours to obtain and saves
+              30 hours across the remaining grinds for your BIS items. Getting it
+              makes the whole journey 10 hours shorter, so it is worth including.
+              If it saves only 15 hours, it adds 5 hours to the journey and should
+              be skipped.
+            </p>
+            <p>
+              We compare the whole route, including other possible bridge
+              upgrades. An upgrade can save time on one route and still be left
+              out if another route gets you to all the BIS goals sooner.
             </p>
           </section>
 
           <section aria-labelledby="optimization-objective">
-            <h2 id="optimization-objective">Optimization objective</h2>
+            <h2 id="optimization-objective">The fastest route to all BIS goals</h2>
             <p>
-              Let <MathExpression>{String.raw`\sigma`}</MathExpression> denote an
-              ordered sequence of milestones. The total expected acquisition time
-              beyond the fixed BRUHSailer sequence is
+              After the fixed BRUHSailer sequence, milestones are ordered to
+              minimize the total time to all selected BIS items. The quickest
+              next upgrade is not always the best first step.
             </p>
-            <MathExpression display>{String.raw`T(\sigma) = \sum_{i=|H|+1}^{N} t_i.`}</MathExpression>
-            <p>The objective is to find the sequence that minimizes this time:</p>
-            <MathExpression display>{String.raw`\sigma^* = \arg\min_{\sigma \in \Omega} T(\sigma),`}</MathExpression>
             <p>
-              where <MathExpression>{String.raw`\Omega`}</MathExpression> contains
-              all possible selections and orderings of milestones that preserve the
-              fixed starting sequence and include all mandatory milestones.
+              For example, imagine a weapon takes 40 hours and armour takes 30.
+              Getting the weapon first cuts the armour grind to 20 hours. That
+              means finishing both in 60 hours instead of 70.
             </p>
           </section>
 
-          <section aria-labelledby="optional-upgrades">
-            <h2 id="optional-upgrades">Optional upgrades</h2>
+          <section aria-labelledby="acquisition-time">
+            <h2 id="acquisition-time">Every time estimate assumes perfectly average luck</h2>
             <p>
-              An optional upgrade is worth including if it saves more time in
-              subsequent grinds than it takes to obtain.
-            </p>
-            <p>
-              For example, an upgrade that takes 20 hours to acquire but saves 30
-              hours across subsequent grinds reduces total progression time by 10 hours.
+              We budget the average number of kills or completions, using the
+              best setup available at that point in the route. For example, a
+              1-in-100 drop at 20 kills per hour is budgeted at 5 hours.
             </p>
           </section>
         </article>
